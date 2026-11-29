@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "feed2llm"
+dynamic = ["version"]
+description = "把 B站/抖音/快手/小红书/知乎/公众号/YouTube 链接和 QQ/微信聊天记录转成干净的 Markdown 语料"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "yt-dlp==2026.8.19",
+    "yt-dlp-ejs==0.8.0",
+    "faster-whisper==1.2.1",
+    "requests==2.34.2",
+    "opencc-python-reimplemented==0.1.7",
+    "qrcode==8.2",
+    "pypinyin==0.55.0",
+    "jieba==0.42.1",
+]
+
+[project.optional-dependencies]
+# Windows 上 CTranslate2 需要的 CUDA 12 运行库（Linux 一般由系统 CUDA 提供）
+gpu = [
+    "nvidia-cublas-cu12==12.9.2.10",
+    "nvidia-cudnn-cu12==9.27.0.42",
+]
+dev = ["pytest==9.1.1"]
+
+[project.scripts]
+feed2llm = "feed2llm.cli:main"
+
+[tool.setuptools]
+packages = ["feed2llm", "feed2llm.sources"]
+
+[tool.setuptools.dynamic]
+version = { attr = "feed2llm.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

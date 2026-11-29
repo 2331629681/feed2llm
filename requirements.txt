@@ -1,0 +1,11 @@
+yt-dlp==2026.8.19
+yt-dlp-ejs==0.8.0
+faster-whisper==1.2.1
+requests==2.34.2
+opencc-python-reimplemented==0.1.7
+qrcode==8.2
+pypinyin==0.55.0
+jieba==0.42.1
+# NVIDIA 显卡（Windows）需要；纯 CPU 可删掉这两行
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cudnn-cu12==9.27.0.42
